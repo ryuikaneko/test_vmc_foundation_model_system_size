@@ -1,0 +1,9 @@
+Canonical adaptive-SR revision
+==============================
+
+pytest -q: 29 passed
+python -m compileall common scripts tests: passed
+select_foundation_model.py adaptive/trust dry-run: passed
+triangular canonical adaptive optimizer smoke: passed
+
+Adaptive controls are optional; legacy fixed-hrel behavior remains default.

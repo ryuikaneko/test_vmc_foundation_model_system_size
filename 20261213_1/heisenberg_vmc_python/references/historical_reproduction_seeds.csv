@@ -1,0 +1,10 @@
+model,L_or_scope,param_count,param_order,seed_values,notes
+chain,foundation,3,"m_xy;delta3;gJ","0.51*ln(L)/L;-0.30;-0.73/L","Historical reproduction size-law initialization"
+chain,L8,3,"m_xy;delta3;gJ","0.16;-0.23;-0.08","Rounded historical optimized seed"
+chain,L12,3,"m_xy;delta3;gJ","0.12;-0.27;-0.06","Rounded historical optimized seed"
+chain,L16,3,"m_xy;delta3;gJ","0.09;-0.28;-0.05","Rounded historical optimized seed"
+chain,L24,3,"m_xy;delta3;gJ","0.06;-0.29;-0.03","Rounded historical optimized seed"
+chain,L32,3,"m_xy;delta3;gJ","0.06;-0.29;-0.02","Rounded historical optimized seed"
+chain,L48,3,"m_xy;delta3;gJ","0.04;-0.30;-0.02","Rounded historical optimized seed"
+square,all,3,"m_xy;delta_d;gJ","1.03;0.69;-0.52","Historical reproduction start from reduced 6x6 optimization"
+triangular,all,5,"m120;d1;d2;gJ;beta_HE","2.80;-0.36;0.20;-2.50;-0.12","Historical reproduction start; use with fixed lambda_DSL=1.00"

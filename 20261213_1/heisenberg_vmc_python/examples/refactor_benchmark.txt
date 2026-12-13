@@ -1,0 +1,7 @@
+build_G_max_abs_diff=1.243e-14
+build_G_legacy_seconds=0.00065224275
+build_G_clean_seconds=0.00011316825
+build_G_speedup=5.763x
+chain_L48_builder_legacy_seconds=0.030272765
+chain_L48_builder_clean_seconds=0.018798992
+chain_L48_builder_speedup=1.610x

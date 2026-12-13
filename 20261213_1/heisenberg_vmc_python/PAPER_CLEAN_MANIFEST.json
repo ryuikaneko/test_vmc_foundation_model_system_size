@@ -1,0 +1,22 @@
+{
+  "protocol_id": "paper-clean-v1",
+  "frozen_date": "2026-12-13",
+  "source_archive": {
+    "name": "heisenberg_vmc_corrected_adaptive.zip",
+    "sha256": "b0fc8c178a24fe75cc1118c20fccb19753bb2098f31405464b626a3bd66f2891"
+  },
+  "python_code_changed": false,
+  "python_hash_manifest_sha256": "1bdcb925affa096d4642f47c5d0b0843c1483dc00bc194150a2b91efa5cd8c96",
+  "regression_test": {
+    "command": "pytest -q",
+    "passed": 29,
+    "failed": 0
+  },
+  "canonical_protocol": "PAPER_PROTOCOL.md",
+  "machine_readable_protocol": "protocols/paper_benchmark_v1.json",
+  "paper_seed_file": "references/paper_benchmark_seed_candidates.csv",
+  "historical_seed_file": "references/historical_reproduction_seeds.csv",
+  "compatibility_seed_file": "references/initial_parameter_seeds.csv",
+  "historical_commands": "HISTORICAL_REPRODUCTION.md",
+  "legacy_not_in_paper_pipeline": ["scripts/probe_foundation_gradients_hi.py"]
+}

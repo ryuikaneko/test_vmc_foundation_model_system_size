@@ -1,0 +1,80 @@
+C++ ALL-COMPUTE MIGRATION TEST REPORT
+=====================================
+
+Scope
+-----
+Production computation is C++17/MPI for chain, square, and triangular models.
+Python remains as (1) independent golden/reference code in the integrated source
+archive and (2) plotting via scripts/make_scaling_plots.py.  The minimal
+production package does not require Python for any Monte Carlo/optimization job.
+
+C++ development build
+---------------------
+Configuration used in this environment:
+  VMC_ENABLE_MPI=OFF
+  VMC_BUILD_CROSS_LANGUAGE_TESTS=ON
+
+MPI is not installed in this execution environment, so multi-rank launch was
+not re-run here.  The MPI code path remains CMake-guarded and is intended to be
+built/used with the user's matching MacPorts/OpenMPI installation.
+
+CTest: 14/14 passed
+  cpp_streaming
+  cpp_model_factory
+  cpp_run_evaluate_smoke
+  cpp_run_optimize_smoke
+  cpp_size_law_model_selection
+  cpp_foundation_orthonormal_smoke
+  cpp_model_select_dry_run
+  cpp_model_select_smoke
+  cross_language_golden
+  cross_language_observables
+  cpp_foundation_square_smoke
+  cpp_foundation_triangular_smoke
+  cpp_prescreen_square_smoke
+  cpp_bethe_reference_smoke
+
+Python golden regression
+------------------------
+Selected paper-clean regression suite: 29/29 passed.
+
+Minimal production package
+--------------------------
+A separate source tree containing only C++ computation code, the plotting
+script, static plotting/reference data, and documentation was configured and
+built with:
+  VMC_ENABLE_MPI=OFF
+  VMC_BUILD_CROSS_LANGUAGE_TESTS=OFF
+
+CTest: 12/12 passed.  No Python interpreter was required for configure, build,
+or test.
+
+Cross-language checks
+---------------------
+- C++ model construction agrees with Python-generated golden fixtures for
+  chain, square, and triangular.
+- Fixed-configuration Pfaffian/ratio/local-energy/log-derivative checks pass.
+- Fixed-configuration Mz2, S(Q), and S_tot^2 checks pass.
+
+Foundation/model-selection checks
+---------------------------------
+- named size bases and raw/internal coefficient conversion
+- pure nonconstant candidates (including invL and logL_over_L)
+- support-preserving orthonormalization
+- no hidden constant introduced into pure decaying supports
+- parameter-wise stay/add/drop/swap candidate generation
+- least-squares candidate projection
+- one-combined-SEM simplicity selection
+- shared foundation smoke tests for chain, square, triangular
+- square ordered-AF prescreen smoke test
+
+Exact chain reference
+---------------------
+The C++ finite-size Bethe solver reproduces the checked Python reference at L=8
+(to floating-point precision) and the CLI smoke test for L=8,12 passes.
+
+Compiler warnings
+-----------------
+Warnings introduced/encountered in the newly migrated foundation/model-selection
+sources and the nearby model-builder warning sites were cleaned before the final
+archive; the final development rebuild completed without those warnings.

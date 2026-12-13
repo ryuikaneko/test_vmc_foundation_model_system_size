@@ -1,0 +1,103 @@
+mkdir -p results/chain_auto
+
+# /opt/local/bin/mpiexec -np 8 \
+  ./build/cpp/vmc_run model-select chain \
+  --train-sizes 32,48,64 \
+  --val-sizes 80 \
+  --init-params 0.01,0.01,-0.01 \
+  --basis-library 1,invL,logL_over_L,invL2 \
+  --mode parameter-wise-stepwise \
+  --basis-transform orthonormal \
+  --base-niter 200 \
+  --niter 100 \
+  --nsamp 20000 \
+  --initial-therm-sweeps 100 \
+  --retherm-sweeps 5 \
+  --stride-sweeps 1 \
+  --val-nsamp 50000 \
+  --val-therm-sweeps 100 \
+  --val-stride-sweeps 1 \
+  --val-seeds 1201,2303,3407,4513 \
+  --selection-sigma 1 \
+  --out results/chain_auto/model_selection
+
+
+# /opt/local/bin/mpiexec -np 8 \
+  ./build/cpp/vmc_run model-select chain \
+  --train-sizes 8,16,24 \
+  --val-sizes 32 \
+  --init-params 0.01,0.01,-0.01 \
+  --basis-library 1,invL,logL_over_L,invL2 \
+  --mode parameter-wise-stepwise \
+  --basis-transform orthonormal \
+  --base-niter 200 \
+  --niter 100 \
+  --nsamp 20000 \
+  --initial-therm-sweeps 100 \
+  --retherm-sweeps 5 \
+  --stride-sweeps 1 \
+  --val-nsamp 50000 \
+  --val-therm-sweeps 100 \
+  --val-stride-sweeps 1 \
+  --val-seeds 1201,2303,3407,4513 \
+  --selection-sigma 1 \
+  --out results/chain_auto/model_selection
+
+/opt/local/bin/mpiexec -np 8 \
+  ./build/cpp/vmc_run model-select chain \
+  --train-sizes 8,16,24 \
+  --val-sizes 32 \
+  --init-params 0.01,0.01,-0.01 \
+  --basis-library 1,invL,logL_over_L,invL2 \
+  --mode parameter-wise-stepwise \
+  --basis-transform orthonormal \
+  --base-niter 50 \
+  --niter 25 \
+  --nsamp 4000 \
+  --initial-therm-sweeps 100 \
+  --retherm-sweeps 5 \
+  --stride-sweeps 1 \
+  --val-nsamp 10000 \
+  --val-therm-sweeps 100 \
+  --val-stride-sweeps 1 \
+  --val-seeds 1201,2303 \
+  --selection-sigma 1 \
+  --max-forward-steps 2 \
+  --out results/chain_auto/model_selection_screen
+
+cat results/chain_auto/model_selection/selection.json
+cat results/chain_auto/model_selection/selected_coeff.csv
+cat results/chain_auto/model_selection/evaluate_selected_command.txt
+
+
+/opt/local/bin/mpiexec -np 8 \
+  ./build/cpp/vmc_run evaluate-law chain \
+  --sizes 40 \
+  --bases 1,invL,logL_over_L \
+  --coeff 'put selected_coeff here' \
+  --nsamp 100000 \
+  --therm-sweeps 100 \
+  --stride-sweeps 1 \
+  --npairs all \
+  --blocks 16 \
+  --out results/chain_auto/scaling_80_16.csv
+
+
+/opt/local/bin/mpiexec -np 8 \
+  ./build/cpp/vmc_run evaluate-law chain \
+  --sizes 8,16,24,32,40 \
+  --bases ... \
+  --coeff '...' \
+  --nsamp 100000 \
+  --therm-sweeps 100 \
+  --stride-sweeps 1 \
+  --npairs all \
+  --blocks 16 \
+  --out results/chain_auto/scaling.csv
+
+$HOME/miniforge3/envs/ml/bin/python \
+  scripts/make_scaling_plots.py \
+  chain \
+  results/chain_auto/scaling.csv \
+  --out results/chain_auto/plots
+

@@ -1,0 +1,7 @@
+#include "vmc/fixture_io.hpp"
+#include <fstream>
+#include <stdexcept>
+namespace vmc {
+static void expect(std::istream&is,const char*word){std::string s;if(!(is>>s)||s!=word)throw std::runtime_error(std::string("fixture: expected ")+word+", got "+s);}
+GoldenFixture read_golden_fixture(const std::string& path){std::ifstream is(path);if(!is)throw std::runtime_error("cannot open fixture: "+path);expect(is,"VMC_GOLDEN_V1");GoldenFixture f;std::size_t n,m,nb,nt,nd;expect(is,"n");is>>n;expect(is,"mfull");is>>m;expect(is,"nbonds");is>>nb;expect(is,"ntrip");is>>nt;expect(is,"ndf");is>>nd;f.model.nsite=n;f.model.F=CMatrix(m,m);f.model.V.resize(n*n);f.spins.resize(n);expect(is,"spins");for(auto&x:f.spins){int z;is>>z;x=std::int8_t(z);}expect(is,"F");for(std::size_t i=0;i<m;++i)for(std::size_t j=0;j<m;++j){double re,im;is>>re>>im;f.model.F(i,j)={re,im};}expect(is,"V");for(double&x:f.model.V)is>>x;expect(is,"bonds");f.model.bonds.resize(nb);for(auto&b:f.model.bonds)is>>b.i>>b.j>>b.coupling;expect(is,"beta");is>>f.model.beta;expect(is,"triplets");f.model.triplets.resize(nt);for(auto&t:f.model.triplets)is>>t.a>>t.b>>t.c>>t.gamma;expect(is,"flip");is>>f.p>>f.q;f.dF.resize(nd);for(std::size_t k=0;k<nd;++k){expect(is,"dF");std::size_t idx;is>>idx;if(idx!=k)throw std::runtime_error("fixture dF index mismatch");f.dF[k]=CMatrix(m,m);for(std::size_t i=0;i<m;++i)for(std::size_t j=0;j<m;++j){double re,im;is>>re>>im;f.dF[k](i,j)={re,im};}}expect(is,"END");f.model.validate();return f;}
+}

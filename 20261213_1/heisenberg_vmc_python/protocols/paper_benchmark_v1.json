@@ -1,0 +1,80 @@
+{
+  "protocol_id": "paper-clean-v1",
+  "frozen_date": "2026-12-13",
+  "objective": {
+    "training_loss": "equal_size_mean_energy_density",
+    "formula": "mean_L(E_L/N_L)",
+    "sr_aggregation": "S=mean_L(S_L), g=mean_L(g_L), one shared SR solve",
+    "observables_in_objective": false
+  },
+  "seed_policy": {
+    "chain": {
+      "type": "fixed_weak_AF",
+      "param_order": ["m_xy", "delta3", "gJ"],
+      "seed": [0.01, 0.01, -0.01]
+    },
+    "square": {
+      "type": "ordered_2D_AF_prescreen",
+      "param_order": ["m_xy", "delta_d", "gJ"],
+      "candidates": [
+        [0.5, 0.01, -0.01],
+        [1.0, 0.01, -0.01],
+        [1.5, 0.01, -0.01]
+      ]
+    },
+    "triangular": {
+      "type": "ordered_2D_AF_prescreen",
+      "param_order": ["m120", "d1", "d2", "gJ", "beta_HE"],
+      "candidates": [
+        [0.5, 0.01, -0.01, -0.01, 0.01],
+        [1.0, 0.01, -0.01, -0.01, 0.01],
+        [1.5, 0.01, -0.01, -0.01, 0.01]
+      ],
+      "fixed_structure": {"lambda_DSL": 1.0}
+    },
+    "ordered_2D_prescreen": {
+      "data_scope": "training_sizes_only",
+      "state": "raw_unoptimized",
+      "metric": "equal_size_mean_energy_density",
+      "same_mc_budget_and_seeds": true,
+      "tie_band": "1_combined_SEM",
+      "tie_break": "prefer_1.0_then_closest_to_1.0_then_smaller_AF",
+      "validation_or_test_access": false
+    }
+  },
+  "foundation_model_selection": {
+    "primary_basis_library": ["1", "invL", "logL_over_L", "invL2"],
+    "extended_basis_library_optional": ["invLogL"],
+    "primary_mode": "parameter-wise-stepwise",
+    "basis_transform": "orthonormal",
+    "pure_nonconstant_candidates_allowed": true,
+    "selection_sigma": 1.0,
+    "equal_additional_SR_budget_per_candidate": true,
+    "finalist_recheck": "common validation seeds and common high-stat budget",
+    "simplicity_preference": true
+  },
+  "numerical_stabilization": {
+    "shared_implementation": true,
+    "triangular": {
+      "adaptive_hrel_list": [3e-6, 1e-6, 3e-7, 1e-7],
+      "adaptive_condition_max": 1000000.0,
+      "adaptive_gradient_max": 1.0,
+      "conservative_trust_radius_range": [0.002, 0.0025]
+    },
+    "record_per_step": [
+      "selected_hrel",
+      "sr_metric_condition",
+      "adaptive_fd_update_skipped",
+      "trust_scale",
+      "max_physical_step"
+    ]
+  },
+  "provenance_splits": {
+    "chain": {"train": [16, 24, 32], "validation": [64], "already_inspected": [48, 96, 128]},
+    "square": {"train": [6, 8, 10], "validation": [12], "already_inspected": [14, 16, 18]},
+    "triangular": {"train": [4, 6, 8], "validation": [12], "already_inspected": [10, 14]}
+  },
+  "confirmatory_test_rule": "Fresh test sizes must be chosen and recorded before a new blind rerun; previously inspected sizes are not relabeled as unseen.",
+  "historical_seed_file": "references/historical_reproduction_seeds.csv",
+  "paper_seed_file": "references/paper_benchmark_seed_candidates.csv"
+}

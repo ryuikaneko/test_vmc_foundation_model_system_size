@@ -1,0 +1,6 @@
+model,quantity,value,error,source
+chain,E_per_site,-0.4431471805599453,0,Bethe ansatz
+chain,Svec_pi_over_logL_3_2,0.2539745437369639,,Affleck asymptotic amplitude integrated for vector S(pi)
+square,E_per_site,-0.669441857,7e-09,Sandvik 2026 SSE
+square,Mz2_classical1_SU2,0.12603154374533335,,Sandvik 2026 ms=0.307447; SU2 z-component conversion
+triangular,E_per_site,-0.55168,2e-05,Viteritti et al. 2026 NQS variational finite-size extrapolation

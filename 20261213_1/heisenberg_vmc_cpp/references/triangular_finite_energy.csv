@@ -1,0 +1,9 @@
+method,N,L_label,E_per_site,E_err,family,x_energy_Nm3_2,Mz2_same_convention,S2_same_convention
+ED,12,2.0,-0.6103301354378835,0.0,N=3L^2 magnetic torus,0.0240562612162344,0.8860257334420377,0.0
+ED,36,,-0.5604,,36-site literature torus,0.0046296296296296,,
+GFMC+SR,48,4.0,-0.5541,0.0001,N=3L^2 magnetic torus,0.0030070326520293,,
+GFMC+SR,108,6.0,-0.5482,0.0001,N=3L^2 magnetic torus,0.0008909726376383,,
+ViT-NQS,324,18.0,-0.551703,1e-06,LxL triangular torus,0.0001714677640603,,
+ViT-NQS,576,24.0,-0.551602,1e-06,LxL triangular torus,7.233796296296296e-05,,
+ViT-NQS,900,30.0,-0.551528,1e-06,LxL triangular torus,3.703703703703704e-05,,
+ViT-NQS,1764,42.0,-0.551429,1e-06,LxL triangular torus,1.3497462477054314e-05,,

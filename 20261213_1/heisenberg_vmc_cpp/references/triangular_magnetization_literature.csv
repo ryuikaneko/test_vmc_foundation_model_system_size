@@ -1,0 +1,5 @@
+method,year,M_spin_units,M_err,M_over_classical,M_over_classical_err,reduction_fraction,reduction_percent,status,source,notes
+White_Chernyshev_DMRG,2007,0.205,0.015,0.410,0.030,0.590,59.0,published,arXiv:0705.2746,"Physical sublattice moment M; classical S=1/2, so M/M_classical=2M."
+Huang_Qian_Qin_DMRG,2024,0.208,0.008,0.416,0.016,0.584,58.4,published,doi:10.1088/1361-648X/ad21a8,"Modern DMRG revisit; included as an independent literature cross-check."
+Viteritti_et_al_ViT,2026,0.148,0.001,0.296,0.002,0.704,70.4,published,arXiv:2602.02665,"Value printed in the current arXiv manuscript. Their definition uses M^2(L)=C(Q)/L^2 at one ordering wavevector Q."
+Viteritti_et_al_ViT_sqrt2_corrected,2026,0.2093036072,0.0014142136,0.4186072144,0.0028284271,0.5813927856,58.13927856,derived_correction,arXiv:2602.02665,"Project correction: multiply the published M by sqrt(2) when the physical 120-degree Bragg weight counts both ±Q peaks. Kept separately from the published row; no source erratum is assumed here."
